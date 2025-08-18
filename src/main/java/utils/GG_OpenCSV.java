@@ -2,41 +2,34 @@ package main.java.utils;
 
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.opencsv.CSVReader;
 import com.opencsv.exceptions.CsvValidationException;
 
 public class GG_OpenCSV {
-	
-	public static Object[][] getCSVParameters(String path, int rows, int cols)
-			throws InterruptedException, CsvValidationException, IOException {
 
-		String curDir = CC_Parametros.gloDir;
-		String filePath = curDir + "\\data\\" + path;
-		
-		FileReader file = new FileReader(filePath);
-		
-		try (CSVReader reader = new CSVReader(file)) {
-			String[] cell;
-			
-			int x = rows;
-			int y = cols;
-			
-			String[][] data = new String[x][y];
-			
-			int cont = -1;
-			boolean skip = true;
-			while ((cell = reader.readNext()) != null) {
-				if(!skip) {
-					cont = cont + 1;
-					for (int i = 0; i < y; i++) {
-						data[cont][i] = cell[i];
-					}
-				}
-				skip = false;
-			}
-			return data;
-		}
-	}
+    public static Object[][] getCSVParameters(String nombreCSV, int columnas)
+            throws IOException, CsvValidationException {
+
+        String ruta = CC_Parametros.gloDir + "\\data\\" + nombreCSV;
+        List<Object[]> data = new ArrayList<>();
+
+        try (CSVReader reader = new CSVReader(new FileReader(ruta))) {
+            reader.readNext(); // Saltar encabezado
+            String[] line;
+            // Leer todas las líneas de datos
+            while ((line = reader.readNext()) != null) {
+                if (line.length >= columnas) {
+                    String[] trimmed = new String[columnas];
+                    System.arraycopy(line, 0, trimmed, 0, columnas);
+                    data.add(trimmed);
+                }
+            }
+        }
+
+        Object[][] dataArray = new Object[data.size()][];
+        return data.toArray(dataArray);
+    }
 }
-

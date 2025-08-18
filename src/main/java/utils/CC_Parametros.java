@@ -6,10 +6,14 @@ public interface CC_Parametros {
     String nombreAutomatizador = "[Flujo-Automatizado]";
     String nombreProyecto = "[*Proyecto*]";
     
-    String gloDir = "c://Estructura_Base//CC_Logs_2p//";
+    String gloDir = "CC_Logs_2p//";
     
     //Archivo CSV con los datos de entrada
-    int gloColumnas = 5;
-    String gloNombreCSV = "CSVParametersCarritoCompras.csv";
+    //int gloColumnas = 10; 
+    //String gloNombreCSV = "CSVParametersCarritoCompras.csv";
     //Fin
+    
+
 }
+
+

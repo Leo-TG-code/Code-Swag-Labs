@@ -1,0 +1,5 @@
+user,pass,producto,producto2,producto3,Total,EliminarP,nombre,apellido,zipcode
+standard_user,secret_sauce,Sauce Labs Backpack,,,1,,Juan,Pérez,12345
+standard_user,secret_sauce,Sauce Labs Bike Light,Sauce Labs Backpack,Sauce Labs Onesie,3,,Capitan,Centella,54321
+standard_user,secret_sauce,Sauce Labs Backpack,Sauce Labs Bolt T-Shirt,,2,,Sailoor, Moon,98765
+standard_user,secret_sauce,Sauce Labs Bike Light,Sauce Labs Backpack,Sauce Labs Onesie,3,Sauce Labs Bike Light,Capitan,Centella,54321

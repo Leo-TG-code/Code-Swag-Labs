@@ -8,6 +8,8 @@
 		<parameter name="browserName" value="chrome" />
 		<classes>
 			<class name="test.java.carritocompras.CC_Test" /> <!-- Ruta de la clase Test -->
+			<!-- Test -->
+			<class name="test.java.carritocompras.CU001_Test"/>
 		</classes>
 	</test>
 </suite>
